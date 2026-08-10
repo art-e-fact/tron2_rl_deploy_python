@@ -27,7 +27,10 @@ if __name__ == '__main__':
     if not robot.init(robot_ip):
         sys.exit()
 
-    use_pygame_joystick = True
+    # Physical gamepad via pygame; off by default so the robot-joystick GUI
+    # (SDK SensorJoy topic) is used. Beware: pygame can grab non-gamepad HID
+    # devices (e.g. keyboard dongles), which silently blocks the SDK topic.
+    use_pygame_joystick = os.getenv("USE_PYGAME_JOYSTICK", "0") == "1"
 
     # Determine if the simulation is running
     start_controller = False
